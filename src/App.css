@@ -1,0 +1,7 @@
+/* App.jsx only owns the outermost page container.
+   Everything inside belongs to the component that renders it. */
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
