@@ -1,5 +1,5 @@
-import projects from '../data/projects'
-import ProjectCard from './ProjectCard'
+import projects from '../data/projects.ts'
+import ProjectCard from './ProjectCard.tsx'
 
 function Projects() {
   return (

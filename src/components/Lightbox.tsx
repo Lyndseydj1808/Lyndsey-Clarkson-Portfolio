@@ -1,13 +1,19 @@
 import { useEffect } from 'react'
+import type { Project } from '../types.ts'
 import './Lightbox.css'
+
+type LightboxProps = {
+  image: Project['images'][number] | null
+  onClose: () => void
+}
 
 // Shows one enlarged image over the page. Renders nothing if no image is passed in.
 // Closes on backdrop click, the close button, or the Escape key.
-function Lightbox({ image, onClose }) {
+function Lightbox({ image, onClose }: LightboxProps) {
   useEffect(() => {
     if (!image) return
 
-    function handleKeyDown(event) {
+    function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') onClose()
     }
 

@@ -1,17 +1,5 @@
+import skills from '../data/skills.ts'
 import './Skills.css'
-
-const skills = [
-  'Java',
-  'Spring Boot',
-  'JavaScript',
-  'Node.js',
-  'React',
-  'SQL (MySQL)',
-  'HTML / CSS',
-  'Git & GitHub',
-  'REST APIs',
-  'Zapier / Workflow Automation',
-]
 
 function Skills() {
   return (

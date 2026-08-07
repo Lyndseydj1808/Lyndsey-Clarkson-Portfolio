@@ -8,8 +8,9 @@ import zapWorkflow from '../assets/projects/zap-workflow.png'
 import agentPrompt from '../assets/projects/agent-prompt.png'
 import errorLogSheet from '../assets/projects/error-log-sheet.png'
 import pivotTable from '../assets/projects/pivot-table.png'
+import type { Project } from '../types'
 
-const projects = [
+const projects: Project[] = [
   {
     id: 'salesforce-flow-log',
     title: 'Turning Email Noise Into Actionable Data',

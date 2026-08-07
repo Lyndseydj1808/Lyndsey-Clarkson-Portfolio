@@ -1,10 +1,15 @@
 import { useState } from 'react'
-import Lightbox from './Lightbox'
+import type { Project } from '../types.ts'
+import Lightbox from './Lightbox.tsx'
 import './ProjectCard.css'
 
+type ProjectCardProps = {
+  project: Project
+}
+
 // This component takes one prop, `project`, and renders it.
-// Projects.jsx will call <ProjectCard project={...} /> once per project in the data file.
-function ProjectCard({ project }) {
+// Projects.tsx will call <ProjectCard project={...} /> once per project in the data file.
+function ProjectCard({ project }: ProjectCardProps) {
   const { title, subtitle, status, tags, problem, solution, results, process, images, link } =
     project
 
@@ -13,7 +18,7 @@ function ProjectCard({ project }) {
   const isComplete = statusLabel.toLowerCase() === 'complete'
 
   // Which gallery image (if any) is currently enlarged in the lightbox.
-  const [selectedImage, setSelectedImage] = useState(null)
+  const [selectedImage, setSelectedImage] = useState<Project['images'][number] | null>(null)
 
   return (
     <article className="project-card">
