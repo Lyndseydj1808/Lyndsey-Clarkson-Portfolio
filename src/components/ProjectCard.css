@@ -123,11 +123,25 @@
   margin: 0;
 }
 
+.image-thumb {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  cursor: zoom-in;
+}
+
 .project-images img {
   width: 100%;
   border-radius: 8px;
   border: 1px solid var(--border);
   display: block;
+  transition: opacity 0.15s;
+}
+
+.image-thumb:hover img {
+  opacity: 0.85;
 }
 
 .project-images figcaption {

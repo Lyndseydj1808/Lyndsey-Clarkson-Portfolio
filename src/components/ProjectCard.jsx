@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import Lightbox from './Lightbox'
 import './ProjectCard.css'
 
 // This component takes one prop, `project`, and renders it.
@@ -9,6 +11,9 @@ function ProjectCard({ project }) {
   // "Complete · July 2026" becomes a badge ("Complete") plus a small date line.
   const [statusLabel, statusDate] = status.split('·').map((part) => part.trim())
   const isComplete = statusLabel.toLowerCase() === 'complete'
+
+  // Which gallery image (if any) is currently enlarged in the lightbox.
+  const [selectedImage, setSelectedImage] = useState(null)
 
   return (
     <article className="project-card">
@@ -63,7 +68,13 @@ function ProjectCard({ project }) {
         <div className="project-images">
           {images.map((image) => (
             <figure key={image.src}>
-              <img src={image.src} alt={image.caption} loading="lazy" />
+              <button
+                type="button"
+                className="image-thumb"
+                onClick={() => setSelectedImage(image)}
+              >
+                <img src={image.src} alt={image.caption} loading="lazy" />
+              </button>
               <figcaption>{image.caption}</figcaption>
             </figure>
           ))}
@@ -75,6 +86,8 @@ function ProjectCard({ project }) {
           View on GitHub →
         </a>
       )}
+
+      <Lightbox image={selectedImage} onClose={() => setSelectedImage(null)} />
     </article>
   )
 }

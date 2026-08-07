@@ -1,0 +1,45 @@
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 32, 35, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 100;
+  cursor: zoom-out;
+}
+
+.lightbox figure {
+  margin: 0;
+  max-width: 96vw;
+  cursor: default;
+}
+
+.lightbox img {
+  width: 100%;
+  max-height: 92vh;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+}
+
+.lightbox figcaption {
+  color: white;
+  text-align: center;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 8px;
+}
