@@ -1,6 +1,14 @@
 // One object per project. To add a new project later, add a new object here —
 // the ProjectCard component (in components/) will automatically render it.
 
+// Importing images (instead of writing a raw URL string) lets Vite bundle
+// them into the build and gives us a broken-link error at build time if a
+// file ever goes missing, instead of a silent 404 on the live site.
+import zapWorkflow from '../assets/projects/zap-workflow.png'
+import agentPrompt from '../assets/projects/agent-prompt.png'
+import errorLogSheet from '../assets/projects/error-log-sheet.png'
+import pivotTable from '../assets/projects/pivot-table.png'
+
 const projects = [
   {
     id: 'salesforce-flow-log',
@@ -30,19 +38,19 @@ const projects = [
       "I tested three approaches before landing on the final design: a basic Zap (too limited on insight), a Zap with an AI step (failed, the output schema couldn't reliably pass structured data downstream), and a Zapier AI Agent (succeeded consistently across every test email). I evaluated the final solution against a four-lens framework, operational performance, risk & governance, implementation & maintenance, and scale & economics, and built in explicit guardrails: the agent is instructed to return \"Not Found\" rather than invent missing data, and sensitive identifiers are sanitized before anything is logged.",
     images: [
       {
-        src: 'https://lyndseydj1808.github.io/Lyndsey-Clarkson-Portfolio/images/zap-workflow.png',
+        src: zapWorkflow,
         caption: 'Three-step automation: Gmail trigger → AI Agent → Google Sheets',
       },
       {
-        src: 'https://lyndseydj1808.github.io/Lyndsey-Clarkson-Portfolio/images/agent-prompt.png',
+        src: agentPrompt,
         caption: 'Agent prompt: strict extraction & sanitization rules',
       },
       {
-        src: 'https://lyndseydj1808.github.io/Lyndsey-Clarkson-Portfolio/images/error-log-sheet.png',
+        src: errorLogSheet,
         caption: 'Structured error log, auto-populated from raw emails',
       },
       {
-        src: 'https://lyndseydj1808.github.io/Lyndsey-Clarkson-Portfolio/images/pivot-table.png',
+        src: pivotTable,
         caption: 'Live pivot table: error trends by flow type & environment',
       },
     ],
